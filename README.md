@@ -120,6 +120,13 @@ python scripts/probe.py <url> <output-file>
 - `https://example.com/` と `https://www1.g-reiki.net/itoman/reiki_menu.html` に `curl` で 1 回ずつアクセスし、HTTP ステータス等を Job Summary に出力する。例規のクロール・変換は行わない。
 - 実行すると Reiki-Base へ 1 件アクセスするため、実行は再開判断の後に行ってください。
 
+**点検記録（[#5](https://github.com/YanTKYS/itoman-reiki/issues/5)、2026-12-19）**：ワークフローは変更していません。
+
+- 依存 Action：`uses:` は存在しないため、更新対象なし。
+- 実行条件・権限：`workflow_dispatch` のみ、`contents: read` のみ。`checkout` を使わないためトークンは作業ツリーに保存されず、Secrets も参照しない。
+- 未信頼入力：式展開は `${{ github.repository }}`（リポジトリ自身の名前）のみで、`env` 経由で渡しており `run` 内へ直接展開していない。
+- 今後の実行必要性：#2 のとおり 403 の事実は確認済みで、再実行の必要は当面ない。不要と判断する場合は、Actions タブで当該ワークフローを無効化する案（所有者の判断。本点検では無効化していない）。
+
 ## 再開時の確認事項
 
 開発の保留解除は、リポジトリ所有者の判断で行います（本 README は解除を意味しません）。再開する場合は次を確認してください。
